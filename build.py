@@ -26,6 +26,8 @@ DEFAULT_IMAGE = "og-default.png"
 JOIN_URL = "https://www.skool.com/jobseekers"
 JOIN_NAV = "Join the community"
 JOIN_CTA = "Join the Job Seekers community"
+# Google Analytics 4 measurement ID. Standard gtag.js loader and config, one snippet per page.
+GA_ID = "G-72JTL6S8EM"
 # Guide sections: folder under pages/ -> (URL prefix, hub title, hub description, kicker).
 SECTIONS = {
     "questions": ("/questions/", "Common interview questions",
@@ -169,6 +171,20 @@ def load_guides() -> list[dict]:
     return guides
 
 
+def ga_snippet() -> str:
+    """Standard GA4 gtag.js async loader plus config. Empty when GA_ID is unset."""
+    if not GA_ID:
+        return ""
+    return f"""
+  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', '{GA_ID}');
+  </script>"""
+
+
 def page_shell(
     *,
     title: str,
@@ -223,7 +239,7 @@ def page_shell(
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">{ga_snippet()}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
